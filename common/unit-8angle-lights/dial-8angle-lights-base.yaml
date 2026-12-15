@@ -1,0 +1,113 @@
+# M5Dial v1.1 + Unit 8Angle: eight virtual lights in Home Assistant.
+substitutions:
+  # Open hotspot used only until the first Wi-Fi configuration is saved.
+  dial_ap_ssid: "M5Dial-8Angle"
+
+esphome:
+  name: dial-8angle
+  friendly_name: Dial 8Angle
+  min_version: 2026.11.3
+  on_boot:
+    # Dial v1.1 external power latch; it must be held before the first I2C read.
+    - priority: 1000
+      then:
+        - output.turn_on: power_hold
+    - priority: 800
+      then:
+        - output.set_level:
+            id: backlight_pwm
+            level: 30%
+
+esp32:
+  variant: esp32s3
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: INFO
+
+api:
+  # No key here. Pairing creates the key on the first connection.
+  encryption:
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+
+wifi:
+  post_connect_roaming: false
+  reboot_timeout: 0s
+  ap:
+    ssid: "${dial_ap_ssid}"
+    ap_timeout: 5s
+
+captive_portal:
+
+external_components:
+  # Virtual 8Angle light platform; not upstream yet.
+  - source: github://allen1279960730/esphome@m5stack_8angle_lights
+    components: [m5stack_8angle_lights]
+    refresh: 0s
+
+i2c:
+  id: ext_i2c
+  sda: GPIO13
+  scl: GPIO15
+  frequency: 100kHz
+
+output:
+  - platform: gpio
+    id: power_hold
+    pin: GPIO46
+  - platform: ledc
+    id: backlight_pwm
+    pin: GPIO9
+    frequency: 44.1kHz
+
+m5stack_8angle:
+  id: angle8
+  i2c_id: ext_i2c
+  address: 0x43
+
+m5stack_8angle_lights:
+  id: angle8_lights
+  m5stack_8angle_id: angle8
+  update_interval: 100ms
+  switch_debounce: 50ms
+  initial_state: true
+
+light:
+  - platform: m5stack_8angle_lights
+    m5stack_8angle_lights_id: angle8_lights
+    channel: 1
+    name: "CH1"
+  - platform: m5stack_8angle_lights
+    m5stack_8angle_lights_id: angle8_lights
+    channel: 2
+    name: "CH2"
+  - platform: m5stack_8angle_lights
+    m5stack_8angle_lights_id: angle8_lights
+    channel: 3
+    name: "CH3"
+  - platform: m5stack_8angle_lights
+    m5stack_8angle_lights_id: angle8_lights
+    channel: 4
+    name: "CH4"
+  - platform: m5stack_8angle_lights
+    m5stack_8angle_lights_id: angle8_lights
+    channel: 5
+    name: "CH5"
+  - platform: m5stack_8angle_lights
+    m5stack_8angle_lights_id: angle8_lights
+    channel: 6
+    name: "CH6"
+  - platform: m5stack_8angle_lights
+    m5stack_8angle_lights_id: angle8_lights
+    channel: 7
+    name: "CH7"
+  - platform: m5stack_8angle_lights
+    m5stack_8angle_lights_id: angle8_lights
+    channel: 8
+    name: "CH8"

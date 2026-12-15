@@ -56,6 +56,11 @@ asset = "m5stack-tab5-hmi"
 title = "Tab5 HMI"
 
 [[firmware]]
+config = "examples/unit-8angle/dial-8angle-lights.factory.yaml"
+asset = "m5stack-dial-8angle-lights"
+title = "M5Dial V1.1 + Unit 8Angle Lights"
+
+[[firmware]]
 config = "examples/kit/air-quality-v1-rev1.factory.yaml"
 asset = "m5stack-air-quality-kit-v1.1"
 title = "Air Quality Kit V1.1"

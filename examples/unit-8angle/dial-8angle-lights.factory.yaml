@@ -1,0 +1,18 @@
+# First installation on a blank M5Dial v1.1 with Unit 8Angle on PORT.A.
+packages:
+  dial-8angle-lights: !include ../../common/unit-8angle-lights/dial-8angle-lights-base.yaml
+
+esphome:
+  project:
+    name: m5stack.dial-8angle-lights
+    version: "2026.12.15"
+
+dashboard_import:
+  package_import_url: github://allen1279960730/esphome-yaml/common/unit-8angle-lights/dial-8angle-lights-base.yaml@feat/unit-8angle-lights
+
+# The AP and captive portal are the first-run Wi-Fi setup path. The window
+# closes after 15 minutes; power-cycle the dial to reopen it.
+provisioning:
+  timeout: 15min
+
+improv_serial:
