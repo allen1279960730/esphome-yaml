@@ -1,0 +1,13 @@
+﻿# M5Dial v1.1 touchscreen. LVGL consumes the coordinates; this only feeds
+# the activity timer used by the clock screensaver.
+touchscreen:
+  - platform: ft63x6
+    id: dial_touch
+    i2c_id: dial_bus
+    address: 0x38
+    display: dial_display
+    update_interval: 16ms
+    on_touch:
+      - script.execute: ui_activity
+    on_release:
+      - script.execute: ui_activity

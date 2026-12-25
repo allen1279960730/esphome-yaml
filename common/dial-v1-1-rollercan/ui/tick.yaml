@@ -1,0 +1,21 @@
+﻿# The clock follows Home Assistant time. After the configured idle interval the
+# device shows a clock page; any touch, knob turn or button press returns to the
+# roller controls.
+script:
+  - id: ui_tick
+    then:
+      - if:
+          condition:
+            lambda: return id(ui_page) != 2 && id(ui_screen_timeout) > 0 &&
+                    (millis() - id(ui_last_activity)) > (uint32_t) id(ui_screen_timeout) * 1000U;
+          then:
+            - lambda: id(ui_page) = 2;
+            - lvgl.page.show: clock_page
+      - lambda: |-
+          if (id(ui_page) == 2)
+            roller_ui::update_clock(id(clock_time_label), id(clock_date_label), id(ha_clock), id(dial_rtc));
+
+interval:
+  - interval: 1s
+    then:
+      - script.execute: ui_tick

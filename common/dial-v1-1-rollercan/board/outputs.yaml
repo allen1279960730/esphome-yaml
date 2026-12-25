@@ -1,0 +1,20 @@
+﻿# M5Dial v1.1 power hold and LCD backlight.
+output:
+  - platform: gpio
+    id: power_hold
+    pin:
+      number: GPIO46
+      # Required to hold the Dial powered; the strapping function is not used here.
+      ignore_strapping_warning: true
+  - platform: ledc
+    id: backlight_pwm
+    pin: GPIO9
+    frequency: 44.1kHz
+
+light:
+  - platform: monochromatic
+    id: backlight
+    internal: true
+    output: backlight_pwm
+    default_transition_length: 0s
+    restore_mode: RESTORE_DEFAULT_ON

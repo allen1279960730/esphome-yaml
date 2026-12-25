@@ -1,0 +1,29 @@
+﻿# Fonts are pulled from Google Fonts at build time; no font files live in the repo.
+font:
+  - file: "gfonts://Roboto@500"
+    id: font_label
+    size: 13
+    bpp: 4
+    glyphsets: [GF_Latin_Kernel]
+    glyphs: ["°"]
+  - file: "gfonts://Roboto@700"
+    id: font_title
+    size: 20
+    bpp: 4
+    glyphsets: [GF_Latin_Kernel]
+    glyphs: ["°"]
+  - file: "gfonts://Roboto@700"
+    id: font_value
+    size: 34
+    bpp: 4
+    glyphs: "0123456789.-+ rpmA°"
+  - file: "gfonts://Roboto@300"
+    id: font_clock
+    size: 64
+    bpp: 4
+    glyphs: "0123456789:"
+  - file: "gfonts://Roboto@500"
+    id: font_date
+    size: 18
+    bpp: 4
+    glyphs: "0123456789-"

@@ -1,0 +1,35 @@
+﻿# M5Dial v1.1 + Unit RollerCAN I2C control and clock HMI.
+substitutions:
+  # Fork testing uses this branch; a released package points at m5stack/esphome-yaml main.
+  dial_image_base_url: https://raw.githubusercontent.com/m5stack/esphome-yaml/refs/heads/main/img/dial-v1-1-rollercan
+  roller_repo: github://allen1279960730/esphome-yaml
+  roller_ref: feat/dial-v1-1-rollercan-i2c
+
+esphome:
+  min_version: 2026.12.2
+
+# The Roller components are not in upstream ESPHome yet. Only the base and
+# RollerCAN I2C transport are loaded on this branch.
+external_components:
+  - source: ${roller_repo}@${roller_ref}
+    components:
+      - m5stack_roller
+      - m5stack_roller_can_i2c
+    refresh: 0s
+
+packages:
+  - !include board/core.yaml
+  - !include services/logging.yaml
+  - !include services/network.yaml
+  - !include board/encoder.yaml
+  - !include ui/tick.yaml
+  - !include board/bus.yaml
+  - !include board/outputs.yaml
+  - !include board/display.yaml
+  - !include board/touch.yaml
+  - !include board/rtc.yaml
+  - !include board/roller.yaml
+  - !include ui/settings.yaml
+  - !include theme/images.yaml
+  - !include theme/fonts.yaml
+  - !include ui/layout.yaml

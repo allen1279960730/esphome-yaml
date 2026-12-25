@@ -1,0 +1,51 @@
+﻿# On-device settings: backlight level and clock screensaver timeout.
+# Time and locale come from Home Assistant, so there is no timezone control here.
+number:
+  - platform: template
+    id: ui_brightness
+    name: "Brightness"
+    internal: true
+    min_value: 10
+    max_value: 100
+    step: 1
+    initial_value: 80
+    restore_value: true
+    optimistic: true
+    on_value:
+      - lambda: |-
+          auto call = id(backlight).make_call();
+          call.set_state(true);
+          call.set_brightness(x / 100.0f);
+          call.perform();
+          id(roller_settings_refresh).execute();
+
+select:
+  - platform: template
+    id: ui_screensaver
+    name: "Screensaver"
+    internal: true
+    options: ["Off", "30 s", "1 min", "5 min"]
+    initial_option: "1 min"
+    restore_value: true
+    optimistic: true
+    on_value:
+      - lambda: |-
+          if (x == "Off") id(ui_screen_timeout) = 0;
+          else if (x == "30 s") id(ui_screen_timeout) = 30;
+          else if (x == "1 min") id(ui_screen_timeout) = 60;
+          else id(ui_screen_timeout) = 300;
+          id(roller_settings_refresh).execute();
+
+script:
+  - id: roller_settings_refresh
+    then:
+      - lambda: |-
+          if (id(brightness_label) == nullptr || id(brightness_slider) == nullptr ||
+              id(screensaver_label) == nullptr)
+            return;
+          char buffer[32];
+          snprintf(buffer, sizeof(buffer), "BRIGHTNESS %.0f%%", id(ui_brightness).state);
+          lv_label_set_text(id(brightness_label), buffer);
+          lv_slider_set_value(id(brightness_slider), static_cast<int32_t>(id(ui_brightness).state), LV_ANIM_OFF);
+          lv_label_set_text(id(screensaver_label),
+                            (std::string("SCREENSAVER ") + id(ui_screensaver).current_option()).c_str());

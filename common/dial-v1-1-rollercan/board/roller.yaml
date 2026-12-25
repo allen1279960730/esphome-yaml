@@ -1,0 +1,96 @@
+# Unit RollerCAN on the Dial PORT.B I2C bus. Only the I2C transport is used.
+# Advanced driver configuration (PID, current limits, protection flags, RGB) is
+# intentionally not exposed; the unit keeps its own stored values.
+m5stack_roller_can_i2c:
+  - id: roller_motor
+    i2c_id: roller_bus
+    address: 0x64
+    motor_id: 2
+    update_interval: 500ms
+
+sensor:
+  - platform: m5stack_roller
+    m5stack_roller_id: roller_motor
+    speed:
+      id: roller_speed
+      name: "Speed"
+      on_value:
+        - script.execute: roller_refresh_ui
+    position:
+      id: roller_position
+      name: "Position"
+      on_value:
+        - script.execute: roller_refresh_ui
+    current:
+      id: roller_current
+      name: "Current"
+      on_value:
+        - script.execute: roller_refresh_ui
+    vin:
+      id: roller_vin
+      name: "Input Voltage"
+      entity_category: diagnostic
+
+text_sensor:
+  - platform: m5stack_roller
+    m5stack_roller_id: roller_motor
+    motor_status:
+      id: roller_status
+      name: "Status"
+      on_value:
+        - script.execute: roller_refresh_ui
+    motor_error:
+      id: roller_error
+      name: "Error"
+      on_value:
+        - script.execute: roller_refresh_ui
+
+switch:
+  - platform: m5stack_roller
+    m5stack_roller_id: roller_motor
+    motor_output:
+      id: roller_enable
+      name: "Enable"
+      restore_mode: RESTORE_DEFAULT_OFF
+      on_turn_on:
+        - script.execute: roller_refresh_ui
+      on_turn_off:
+        - script.execute: roller_refresh_ui
+
+select:
+  - platform: m5stack_roller
+    m5stack_roller_id: roller_motor
+    mode:
+      id: roller_mode
+      name: "Mode"
+      on_value:
+        - script.execute: roller_refresh_ui
+
+number:
+  - platform: m5stack_roller
+    m5stack_roller_id: roller_motor
+    speed:
+      id: roller_speed_target
+      name: "Speed Setpoint"
+      on_value:
+        - script.execute: roller_refresh_ui
+    position:
+      id: roller_position_target
+      name: "Position Setpoint"
+      on_value:
+        - script.execute: roller_refresh_ui
+    current:
+      id: roller_current_target
+      name: "Current Setpoint"
+      on_value:
+        - script.execute: roller_refresh_ui
+
+# The RGB LED is a driver subcomponent. Keep it internal: this HMI is a motor
+# controller and does not expose the LED in Home Assistant. The internal light
+# also makes the transport's light header available at compile time.
+light:
+  - platform: m5stack_roller
+    m5stack_roller_id: roller_motor
+    rgb:
+      id: roller_rgb
+      internal: true

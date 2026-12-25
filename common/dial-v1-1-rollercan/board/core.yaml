@@ -1,0 +1,27 @@
+﻿# M5Dial v1.1 host for Unit RollerCAN over I2C.
+esphome:
+  name: m5dialv1-1-rollercan
+  friendly_name: M5Dial v1.1 RollerCAN
+  includes:
+    - ../include/roller_ui.h
+  on_boot:
+    - priority: 1000
+      then:
+        - output.turn_on: power_hold
+    - priority: -100
+      then:
+        - select.set:
+            id: roller_mode
+            option: Speed
+        - lambda: id(ui_last_activity) = millis();
+        - script.execute: roller_refresh_ui
+        - script.execute: roller_settings_refresh
+
+esp32:
+  variant: esp32s3
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+preferences:
+  flash_write_interval: 5s

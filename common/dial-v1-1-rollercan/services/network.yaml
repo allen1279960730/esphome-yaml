@@ -1,0 +1,19 @@
+﻿# Wi-Fi and API credentials are supplied by ESPHome provisioning.
+wifi:
+  post_connect_roaming: false
+  reboot_timeout: 0s
+  ap:
+    ssid: "M5Dial-RollerCAN"
+    ap_timeout: 5s
+
+captive_portal:
+
+ota:
+  - platform: esphome
+
+api:
+  encryption:
+  id: dial_api
+  reboot_timeout: 0s
+  homeassistant_services: true
+  homeassistant_states: true

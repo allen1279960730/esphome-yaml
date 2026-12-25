@@ -1,0 +1,28 @@
+﻿# M5Dial v1.1 rotary encoder and push button.
+sensor:
+  - platform: rotary_encoder
+    id: dial_encoder
+    pin_a: {number: GPIO40, mode: INPUT_PULLUP}
+    pin_b: {number: GPIO41, mode: INPUT_PULLUP}
+    resolution: 2
+    on_clockwise:
+      - script.execute:
+          id: roller_knob
+          delta: 1
+    on_anticlockwise:
+      - script.execute:
+          id: roller_knob
+          delta: -1
+
+binary_sensor:
+  - platform: gpio
+    id: dial_button
+    internal: true
+    pin:
+      number: GPIO42
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_on: 20ms
+    on_press:
+      - script.execute: dial_button_pressed
