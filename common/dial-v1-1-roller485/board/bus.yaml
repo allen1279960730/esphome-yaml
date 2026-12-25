@@ -1,0 +1,14 @@
+# M5Dial v1.1 internal I2C (touch/RTC) and PORT.A I2C for Roller485.
+i2c:
+  - id: dial_bus
+    sda: GPIO11
+    scl: GPIO12
+    frequency: 400kHz
+  - id: roller_bus
+    sda: GPIO13
+    scl: GPIO15
+    frequency: 100kHz
+
+spi:
+  clk_pin: GPIO6
+  mosi_pin: GPIO5

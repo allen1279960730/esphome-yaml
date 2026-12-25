@@ -1,0 +1,16 @@
+# First installation on a blank M5Dial v1.1 with Unit Roller485 on PORT.A.
+packages:
+  m5stack-dial-v1-1-roller485: !include ../../common/dial-v1-1-roller485/dial-v1-1-roller485-base.yaml
+
+esphome:
+  project:
+    name: m5stack.dial-v1-1-roller485
+    version: "2026.12.25"
+
+dashboard_import:
+  package_import_url: github://allen1279960730/esphome-yaml/common/dial-v1-1-roller485/dial-v1-1-roller485-base.yaml@feat/dial-v1-1-roller485-i2c
+
+provisioning:
+  timeout: 15min
+
+improv_serial:

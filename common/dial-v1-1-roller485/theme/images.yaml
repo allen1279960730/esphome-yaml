@@ -1,0 +1,13 @@
+# Icons are served from img/dial-v1-1-roller485. Override dial_image_base_url
+# to the fork branch while validating, and to main for a release.
+image:
+  - platform: file
+    id: ic_settings
+    file: "${dial_image_base_url}/ic_settings_48.png"
+    type: RGB565
+    transparency: alpha_channel
+  - platform: file
+    id: ic_back
+    file: "${dial_image_base_url}/ui_prev_w.png"
+    type: RGB565
+    transparency: alpha_channel

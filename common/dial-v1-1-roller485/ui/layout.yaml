@@ -1,0 +1,329 @@
+# Roller control UI: one large target arc, mode, enable and live status.
+# Settings and the clock screensaver live on their own pages.
+globals:
+  - id: ui_page
+    type: int
+    restore_value: false
+    initial_value: "0"
+  - id: ui_updating
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: ui_last_activity
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: ui_screen_timeout
+    type: int
+    restore_value: false
+    initial_value: "60"
+
+script:
+  - id: roller_refresh_ui
+    then:
+      - lambda: |-
+          if (id(roller_arc) == nullptr || id(target_label) == nullptr)
+            return;
+          id(ui_updating) = true;
+          roller_ui::refresh(id(roller_arc), id(target_label), id(actual_label), id(status_label), id(mode_label),
+                             id(enable_label), id(roller_mode).current_option(), id(roller_speed_target).state,
+                             id(roller_position_target).state, id(roller_current_target).state, id(roller_speed).state,
+                             id(roller_position).state, id(roller_current).state, id(roller_status).state,
+                             id(roller_error).state, id(roller_enable).state);
+          id(ui_updating) = false;
+
+  - id: ui_activity
+    then:
+      - lambda: id(ui_last_activity) = millis();
+      - if:
+          condition:
+            lambda: return id(ui_page) == 2;
+          then:
+            - lambda: id(ui_page) = 0;
+            - lvgl.page.show: main_page
+
+  - id: roller_knob
+    parameters:
+      delta: int
+    then:
+      - lambda: id(ui_last_activity) = millis();
+      - if:
+          condition:
+            lambda: return id(ui_page) == 2;
+          then:
+            - lambda: id(ui_page) = 0;
+            - lvgl.page.show: main_page
+          else:
+            - if:
+                condition:
+                  lambda: return id(ui_page) == 0;
+                then:
+                  - lambda: |-
+                      const auto mode = id(roller_mode).current_option();
+                      if (mode == "Encoder")
+                        return;
+                      if (mode == "Position") {
+                        id(roller_position_target).make_call().set_value(roller_ui::step_target(roller_ui::mode_spec("Position"), id(roller_position_target).state, delta)).perform();
+                      } else if (mode == "Current") {
+                        id(roller_current_target).make_call().set_value(roller_ui::step_target(roller_ui::mode_spec("Current"), id(roller_current_target).state, delta)).perform();
+                      } else {
+                        id(roller_speed_target).make_call().set_value(roller_ui::step_target(roller_ui::mode_spec("Speed"), id(roller_speed_target).state, delta)).perform();
+                      }
+
+  - id: dial_button_pressed
+    then:
+      - lambda: id(ui_last_activity) = millis();
+      - if:
+          condition:
+            lambda: return id(ui_page) == 2;
+          then:
+            - lambda: id(ui_page) = 0;
+            - lvgl.page.show: main_page
+          else:
+            - if:
+                condition:
+                  lambda: return id(ui_page) == 1;
+                then:
+                  - lambda: id(ui_page) = 0;
+                  - lvgl.page.show: main_page
+                else:
+                  - switch.toggle: roller_enable
+
+lvgl:
+  displays: [dial_display]
+  touchscreens: [dial_touch]
+  buffer_size: 25%
+  pages:
+    - id: main_page
+      bg_color: 0x05070C
+      scrollable: false
+      text_font: font_label
+      text_color: 0xE6F1FF
+      widgets:
+        - label:
+            text: "ROLLER 485"
+            align: TOP_MID
+            y: 8
+            text_font: font_title
+            text_color: 0xF8FAFC
+        - button:
+            id: mode_button
+            align: TOP_MID
+            y: 34
+            width: 126
+            height: 30
+            bg_color: 0x172233
+            bg_opa: COVER
+            border_width: 0
+            radius: 15
+            pad_all: 0
+            on_click:
+              - select.next: roller_mode
+            widgets:
+              - label:
+                  id: mode_label
+                  text: "SPEED"
+                  align: CENTER
+                  text_font: font_label
+                  text_color: 0xE6F1FF
+        - arc:
+            id: roller_arc
+            align: CENTER
+            y: -6
+            width: 130
+            height: 130
+            min_value: 0
+            max_value: 2100
+            value: 0
+            start_angle: 135
+            end_angle: 45
+            rotation: 0
+            adjustable: true
+            change_rate: 20
+            bg_color: 0x1B2433
+            bg_opa: COVER
+            indicator:
+              bg_color: 0x22D3EE
+              bg_opa: COVER
+              arc_width: 12
+            knob:
+              bg_color: 0xF8FAFC
+              bg_opa: COVER
+            on_change:
+              - lambda: |-
+                  if (id(ui_updating))
+                    return;
+                  const auto mode = id(roller_mode).current_option();
+                  if (mode == "Position") {
+                    id(roller_position_target).make_call().set_value(roller_ui::clamp_to(roller_ui::mode_spec("Position"), x)).perform();
+                  } else if (mode == "Current") {
+                    id(roller_current_target).make_call().set_value(roller_ui::clamp_to(roller_ui::mode_spec("Current"), x)).perform();
+                  } else if (mode != "Encoder") {
+                    id(roller_speed_target).make_call().set_value(roller_ui::clamp_to(roller_ui::mode_spec("Speed"), x)).perform();
+                  }
+        - label:
+            id: target_label
+            align: CENTER
+            y: -18
+            text: "0 rpm"
+            text_font: font_value
+            text_color: 0xF8FAFC
+        - label:
+            id: actual_label
+            align: CENTER
+            y: 30
+            text: "ACT 0.0 rpm"
+            text_font: font_label
+            text_color: 0x9FB3C8
+        - label:
+            id: status_label
+            align: CENTER
+            y: 56
+            text: "STANDBY"
+            text_font: font_label
+            text_color: 0x9FB3C8
+        - button:
+            id: settings_button
+            align: BOTTOM_MID
+            x: -45
+            y: -20
+            width: 40
+            height: 40
+            bg_color: 0x172233
+            bg_opa: COVER
+            border_width: 0
+            radius: 20
+            pad_all: 0
+            on_click:
+              - lambda: id(ui_page) = 1;
+              - lvgl.page.show: settings_page
+            widgets:
+              - image:
+                  src: ic_settings
+                  align: CENTER
+        - button:
+            id: enable_button
+            align: BOTTOM_MID
+            x: 30
+            y: -20
+            width: 70
+            height: 40
+            bg_color: 0x172233
+            bg_opa: COVER
+            border_width: 0
+            radius: 20
+            pad_all: 0
+            on_click:
+              - switch.toggle: roller_enable
+            widgets:
+              - label:
+                  id: enable_label
+                  text: "ENABLE"
+                  align: CENTER
+                  text_font: font_label
+                  text_color: 0xE6F1FF
+
+    - id: settings_page
+      bg_color: 0x05070C
+      scrollable: false
+      text_font: font_label
+      text_color: 0xE6F1FF
+      widgets:
+        - label:
+            text: "SETTINGS"
+            align: TOP_MID
+            y: 14
+            text_font: font_title
+            text_color: 0xF8FAFC
+        - label:
+            id: brightness_label
+            align: TOP_MID
+            y: 54
+            text: "BRIGHTNESS 80%"
+            text_font: font_label
+            text_color: 0xE6F1FF
+        - slider:
+            id: brightness_slider
+            align: TOP_MID
+            y: 78
+            width: 160
+            height: 14
+            min_value: 10
+            max_value: 100
+            value: 80
+            bg_color: 0x1B2433
+            bg_opa: COVER
+            indicator:
+              bg_color: 0x22D3EE
+              bg_opa: COVER
+            knob:
+              bg_color: 0xF8FAFC
+              bg_opa: COVER
+            on_release:
+              - number.set:
+                  id: ui_brightness
+                  value: !lambda "return x;"
+        - button:
+            id: screensaver_button
+            align: TOP_MID
+            y: 120
+            width: 190
+            height: 36
+            bg_color: 0x172233
+            bg_opa: COVER
+            border_width: 0
+            radius: 18
+            pad_all: 0
+            on_click:
+              - select.next: ui_screensaver
+            widgets:
+              - label:
+                  id: screensaver_label
+                  text: "SCREENSAVER 1 min"
+                  align: CENTER
+                  text_font: font_label
+                  text_color: 0xE6F1FF
+        - button:
+            id: back_button
+            align: BOTTOM_MID
+            x: 0
+            y: -30
+            width: 40
+            height: 40
+            bg_color: 0x172233
+            bg_opa: COVER
+            border_width: 0
+            radius: 20
+            pad_all: 0
+            on_click:
+              - lambda: id(ui_page) = 0;
+              - lvgl.page.show: main_page
+            widgets:
+              - image:
+                  src: ic_back
+                  align: CENTER
+
+    - id: clock_page
+      bg_color: 0x05070C
+      scrollable: false
+      widgets:
+        - label:
+            id: clock_time_label
+            align: CENTER
+            y: -18
+            text: "00:00"
+            text_font: font_clock
+            text_color: 0xF8FAFC
+        - label:
+            id: clock_date_label
+            align: CENTER
+            y: 32
+            text: "2026-01-01"
+            text_font: font_date
+            text_color: 0x9FB3C8
+        - label:
+            text: "TOUCH TO WAKE"
+            align: CENTER
+            y: 78
+            text_font: font_label
+            text_color: 0x5F7185
