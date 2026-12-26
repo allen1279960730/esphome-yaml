@@ -36,6 +36,7 @@ async def to_code(config):
         await cg.register_component(sw, config[CONF_MOTOR_OUTPUT])
         await switch.register_switch(sw, config[CONF_MOTOR_OUTPUT])
         cg.add(sw.set_parent(parent))
+        cg.add(parent.set_output_switch(sw))
 
     if CONF_STALL_PROTECTION in config:
         sw = cg.new_Pvariable(config[CONF_STALL_PROTECTION][CONF_ID])

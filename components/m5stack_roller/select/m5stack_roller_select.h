@@ -9,14 +9,8 @@ namespace m5stack_roller {
 
 class RollerModeSelect : public select::Select, public Component, public Parented<RollerBase> {
  public:
-  void control(const std::string &value) override {
-    uint8_t mode = 1;
-    if (value == "Speed") mode = 1;
-    else if (value == "Position") mode = 2;
-    else if (value == "Current") mode = 3;
-    else if (value == "Encoder") mode = 4;
-    parent_->cmd_set_mode(mode);
-    publish_state(value);
+  void control(size_t index) override {
+    if (this->parent_->cmd_set_mode(static_cast<uint8_t>(index + 1))) this->publish_state(index);
   }
 };
 

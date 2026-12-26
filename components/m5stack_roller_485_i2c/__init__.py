@@ -1,8 +1,9 @@
 import esphome.codegen as cg
 import esphome.config_validation as cv
 from esphome.components import i2c
-from esphome.const import CONF_ID, CONF_UPDATE_INTERVAL
+from esphome.const import CONF_ID
 
+DOMAIN = "m5stack_roller_485_i2c"
 CODEOWNERS = ["@ItsRebaseTime"]
 DEPENDENCIES = ["i2c"]
 AUTO_LOAD = ["m5stack_roller"]
