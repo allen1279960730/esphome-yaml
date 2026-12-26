@@ -8,7 +8,7 @@ esphome:
     version: "2026.12.25"
 
 dashboard_import:
-  package_import_url: github://allen1279960730/esphome-yaml/common/dial-v1-1-roller485/dial-v1-1-roller485-base.yaml@feat/dial-v1-1-roller485-i2c
+  package_import_url: github://allen1279960730/esphome-yaml/common/dial-v1-1-roller485/dial-v1-1-roller485-base.yaml@feat/m5-unit-roller485-pid
 
 provisioning:
   timeout: 15min

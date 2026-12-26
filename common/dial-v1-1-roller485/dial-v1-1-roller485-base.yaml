@@ -1,9 +1,10 @@
 # M5Dial v1.1 + Unit Roller485 I2C control and clock HMI.
 substitutions:
-  # Fork testing uses this branch; a released package points at m5stack/esphome-yaml main.
+  # Legacy display HMI: frozen before the upstream component migration.
+  # Use examples/roller485/dial-v1-1.yaml for the new m5_unit_roller485 driver.
   dial_image_base_url: https://raw.githubusercontent.com/m5stack/esphome-yaml/refs/heads/main/img/dial-v1-1-roller485
   roller_repo: github://allen1279960730/esphome-yaml
-  roller_ref: feat/dial-v1-1-roller485-i2c
+  roller_ref: c4c3c6ab54e78772cd1521a591a4940c31895756
 
 esphome:
   min_version: 2026.12.2
