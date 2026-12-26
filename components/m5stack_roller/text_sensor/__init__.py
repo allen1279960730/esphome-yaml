@@ -7,6 +7,7 @@ from .. import ROLLER_BASE_SCHEMA, CONF_ROLLER_BASE_ID
 DEPENDENCIES = []
 CODEOWNERS = ["@ItsRebaseTime"]
 
+CONF_PID_WRITE_RESULT = "pid_write_result"
 CONF_MOTOR_STATUS = "motor_status"
 CONF_MOTOR_MODE = "motor_mode"
 CONF_MOTOR_ERROR = "motor_error"
@@ -14,6 +15,7 @@ CONF_MOTOR_ERROR = "motor_error"
 CONFIG_SCHEMA = cv.Schema(
     {
         cv.GenerateID(): cv.declare_id(cg.Component),
+        cv.Optional(CONF_PID_WRITE_RESULT): text_sensor.text_sensor_schema(icon="mdi:clipboard-check-outline"),
         cv.Optional(CONF_MOTOR_STATUS): text_sensor.text_sensor_schema(
             icon="mdi:state-machine",
         ),
@@ -41,3 +43,7 @@ async def to_code(config):
     if CONF_MOTOR_ERROR in config:
         s = await text_sensor.new_text_sensor(config[CONF_MOTOR_ERROR])
         cg.add(parent.set_error_text_sensor(s))
+
+    if CONF_PID_WRITE_RESULT in config:
+        s = await text_sensor.new_text_sensor(config[CONF_PID_WRITE_RESULT])
+        cg.add(parent.set_pid_result_text_sensor(s))

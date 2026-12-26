@@ -7,6 +7,11 @@
 namespace esphome {
 namespace m5stack_roller {
 
+class RollerRestoreSpeedPidButton : public button::Button, public Component, public Parented<RollerBase> {
+ public:
+  void press_action() override { this->parent_->cmd_restore_default_speed_pid(); }
+};
+
 class RollerSaveToFlashButton : public button::Button, public Component, public Parented<RollerBase> {
  public:
   void press_action() override { parent_->cmd_save_to_flash(); }
