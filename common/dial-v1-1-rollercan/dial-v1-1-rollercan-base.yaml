@@ -1,9 +1,9 @@
-﻿# M5Dial v1.1 + Unit RollerCAN I2C control and clock HMI.
+# M5Dial v1.1 + Unit RollerCAN I2C control and clock HMI.
 substitutions:
   # Fork testing uses this branch; a released package points at m5stack/esphome-yaml main.
   dial_image_base_url: https://raw.githubusercontent.com/m5stack/esphome-yaml/refs/heads/main/img/dial-v1-1-rollercan
   roller_repo: github://allen1279960730/esphome-yaml
-  roller_ref: feat/dial-v1-1-rollercan-i2c
+  roller_ref: abfad28ed49a61ba295383089c50239402d8897f
 
 esphome:
   min_version: 2026.12.2

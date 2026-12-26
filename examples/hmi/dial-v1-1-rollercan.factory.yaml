@@ -8,7 +8,7 @@ esphome:
     version: "2026.12.25"
 
 dashboard_import:
-  package_import_url: github://allen1279960730/esphome-yaml/common/dial-v1-1-rollercan/dial-v1-1-rollercan-base.yaml@feat/dial-v1-1-rollercan-i2c
+  package_import_url: github://allen1279960730/esphome-yaml/common/dial-v1-1-rollercan/dial-v1-1-rollercan-base.yaml@abfad28ed49a61ba295383089c50239402d8897f
 
 provisioning:
   timeout: 15min

@@ -1,0 +1,64 @@
+type: vertical-stack
+cards:
+  - type: entities
+    title: 控制
+    show_header_toggle: false
+    entities:
+      - entity: switch.dial_rollercan_m5_rollercan_motor
+        name: 电机使能
+      - entity: select.dial_rollercan_m5_rollercan_mode
+        name: 控制模式
+      - entity: number.dial_rollercan_m5_rollercan_target_speed
+        name: 目标转速
+      - entity: number.dial_rollercan_m5_rollercan_speed_max_current
+        name: 速度模式电流上限
+      - entity: number.dial_rollercan_m5_rollercan_target_position
+        name: 目标位置
+      - entity: number.dial_rollercan_m5_rollercan_position_max_current
+        name: 位置模式电流上限
+      - entity: number.dial_rollercan_m5_rollercan_target_current
+        name: 目标电流
+      - entity: switch.dial_rollercan_m5_rollercan_stall_protection
+        name: 堵转保护
+      - entity: button.dial_rollercan_m5_rollercan_reset_stall
+        name: 清除堵转
+      - entity: light.dial_rollercan_m5_rollercan_led
+        name: RGB 灯
+  - type: entities
+    title: PID参数区域
+    show_header_toggle: false
+    entities:
+      - entity: button.dial_rollercan_m5_rollercan_restore_pid
+        name: 恢复轻载 PID
+      - entity: number.dial_rollercan_m5_rollercan_speed_kp
+        name: 速度 Kp
+      - entity: number.dial_rollercan_m5_rollercan_speed_ki
+        name: 速度 Ki
+      - entity: number.dial_rollercan_m5_rollercan_speed_kd
+        name: 速度 Kd
+      - entity: number.dial_rollercan_m5_rollercan_position_kp
+        name: 位置 Kp
+      - entity: number.dial_rollercan_m5_rollercan_position_ki
+        name: 位置 Ki
+      - entity: number.dial_rollercan_m5_rollercan_position_kd
+        name: 位置 Kd
+      - entity: sensor.dial_rollercan_m5_rollercan_pid_result
+        name: PID 操作结果
+  - type: entities
+    title: 传感器数据
+    show_header_toggle: false
+    entities:
+      - entity: sensor.dial_rollercan_m5_rollercan_actual_speed
+        name: 实际转速
+      - entity: sensor.dial_rollercan_m5_rollercan_actual_position
+        name: 实际位置
+      - entity: sensor.dial_rollercan_m5_rollercan_actual_current
+        name: 实际电流
+      - entity: sensor.dial_rollercan_m5_rollercan_voltage
+        name: 电压
+      - entity: sensor.dial_rollercan_m5_rollercan_temperature
+        name: 温度
+      - entity: sensor.dial_rollercan_m5_rollercan_encoder
+        name: 编码器
+      - entity: sensor.dial_rollercan_m5_rollercan_status
+        name: 运行状态
